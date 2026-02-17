@@ -11313,13 +11313,13 @@ section.resume-section .resume-section-content {
   text-transform: none;
   line-height: 1.4;
 }
+
 .publication .publication-body > ul,
 .publication .publication-body > p {
   font-size: 1.0rem;
   font-weight: normal;
   margin-bottom: 0;
   text-align: start;
-  font-family: 'Times New Roman', Times, serif;
   line-height: 1.2;
   font-display: swap;
 }
