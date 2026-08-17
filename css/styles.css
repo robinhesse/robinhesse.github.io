@@ -11500,7 +11500,7 @@ height: 500px;
    ============================================================ */
 
 :root {
-  --codex-bg: #fbfaf7;
+  --codex-bg: #ffffff;
   --codex-panel: #f2eee6;
   --codex-panel-strong: #e2d8c9;
   --codex-border: #ded6ca;
@@ -11537,10 +11537,11 @@ a:hover {
 
 h1,
 .h1 {
-  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-family: Times, "Times New Roman", serif;
   font-weight: 300;
   color: var(--codex-ink);
   line-height: 0.95;
+  letter-spacing: -0.025em;
   text-transform: none;
 }
 
@@ -11821,11 +11822,6 @@ h1.mb-0 {
   height: auto;
   max-height: none;
   object-fit: contain;
-  transition: transform 0.22s ease;
-}
-
-.publication > li:hover .publication-image img {
-  transform: scale(1.025);
 }
 
 .publication > li .publication-panel,
