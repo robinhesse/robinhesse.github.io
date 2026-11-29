@@ -7,49 +7,65 @@
 // Scripts
 // 
 
-window.addEventListener('DOMContentLoaded', event => {
+window.addEventListener('DOMContentLoaded', () => {
+    const sectionLinks = Array.from(document.querySelectorAll('#sideNav .nav-link[href^="#"]'))
+        .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+        .filter(({ section }) => section);
 
-    // Activate Bootstrap scrollspy on the main nav element
-    const sideNav = document.body.querySelector('#sideNav');
-    if (sideNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#sideNav',
-            offset: 74,
-        });
-    };
+    if (sectionLinks.length) {
+        let framePending = false;
+        let activeLink;
 
-    // Bootstrap can occasionally mark the next section active at scrollY 0 after
-    // layout restyling; keep the top of the page anchored to Contact/About.
-    const setTopNavState = () => {
-        if (window.scrollY > 2) {
-            return;
-        }
-        document.querySelectorAll('#sideNav .nav-link').forEach(navLink => {
-            navLink.classList.remove('active');
-        });
-        const aboutNavLink = document.querySelector('#sideNav .nav-link[href="#about"]');
-        if (aboutNavLink) {
-            aboutNavLink.classList.add('active');
-        }
-    };
-    window.addEventListener('scroll', () => window.requestAnimationFrame(setTopNavState), { passive: true });
-    window.requestAnimationFrame(setTopNavState);
+        const updateHighlight = () => {
+            framePending = false;
+            const root = document.documentElement;
+            // Match the offset used when an anchor lands below the mobile navbar.
+            const headerOffset = parseFloat(window.getComputedStyle(root).scrollPaddingTop) || 0;
+            let nextLink = sectionLinks[0].link;
+
+            for (const { link, section } of sectionLinks) {
+                if (section.getBoundingClientRect().top > headerOffset + 1) {
+                    break;
+                }
+                nextLink = link;
+            }
+
+            const maxScroll = root.scrollHeight - root.clientHeight;
+            if (maxScroll > 1 && window.scrollY >= maxScroll - 1) {
+                nextLink = sectionLinks[sectionLinks.length - 1].link;
+            }
+
+            if (nextLink !== activeLink) {
+                activeLink?.classList.remove('active');
+                activeLink?.removeAttribute('aria-current');
+                nextLink.classList.add('active');
+                nextLink.setAttribute('aria-current', 'location');
+                activeLink = nextLink;
+            }
+        };
+
+        const scheduleHighlight = () => {
+            if (!framePending) {
+                framePending = true;
+                window.requestAnimationFrame(updateHighlight);
+            }
+        };
+
+        window.addEventListener('scroll', scheduleHighlight, { passive: true });
+        window.addEventListener('resize', scheduleHighlight);
+        window.addEventListener('pageshow', scheduleHighlight);
+        const observer = new ResizeObserver(scheduleHighlight);
+        sectionLinks.forEach(({ section }) => observer.observe(section));
+        scheduleHighlight();
+    }
 
     // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    for (const link of document.querySelectorAll('#navbarResponsive .nav-link')) {
+        link.addEventListener('click', () => {
             if (window.getComputedStyle(navbarToggler).display !== 'none') {
                 navbarToggler.click();
             }
         });
-    });
-
+    }
 });
-
-$('.carousel').carousel({
-    interval: false,
-  });
