@@ -11710,6 +11710,10 @@ h1.mb-0 {
   color: var(--codex-ink);
 }
 
+#about .lead {
+  font-size: 1rem;
+}
+
 .social-icons .social-icon {
   width: 3.15rem;
   height: 3.15rem;
