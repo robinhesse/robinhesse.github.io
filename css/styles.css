@@ -1,5 +1,5 @@
 @charset "UTF-8";
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap");
 /*!
 * Start Bootstrap - Resume v7.0.1 (https://startbootstrap.com/theme/resume)
 * Copyright 2013-2021 Start Bootstrap
@@ -10996,6 +10996,7 @@ p.lead {
 }
 .social-icons .social-icon {
   display: inline-flex;
+  vertical-align: middle;
   align-items: center;
   justify-content: center;
   height: 3.5rem;
@@ -11723,6 +11724,10 @@ h1.mb-0 {
   background: var(--codex-accent);
   border-color: var(--codex-accent);
   color: #fff;
+}
+
+.social-icons .cv-icon {
+  font-weight: 800;
 }
 
 #news .d-flex.flex-column.flex-md-row.justify-content-between.mb-3,
